@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Quote } from 'lucide-react';
 import { useRef } from 'react';
+import { LightFlowOverlay } from './LightFlowOverlay';
 
 export function About() {
   const keywords = ['curiosity', 'innovation', 'empathy', 'excellence'];
@@ -63,6 +64,7 @@ export function About() {
       />
 
       <div className="relative z-10 container mx-auto px-6 max-w-6xl">
+        <LightFlowOverlay intensity={0.1} speedSec={24} />
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -72,7 +74,7 @@ export function About() {
         >
           <motion.h2 
             className="text-center text-5xl mb-16 relative" 
-            style={{ fontFamily: "'Playfair Display', serif", color: '#5E548E' }}
+            style={{ fontFamily: "'Cormorant Garamond', serif", color: '#5E548E', lineHeight: 1.2, letterSpacing: '0.01em' }}
           >
             About Me
             {/* Flowing underline */}
@@ -175,7 +177,7 @@ export function About() {
             </motion.div>
 
             {/* Bio with stagger animation */}
-            <div className="space-y-4" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+            <div className="space-y-4" style={{ fontFamily: "'Inter', sans-serif" }}>
               <motion.p 
                 className="text-xl leading-relaxed"
                 style={{ color: '#2E2E2E' }}
@@ -265,7 +267,7 @@ export function About() {
                   ease: "linear",
                 }}
               />
-              <p className="relative z-10 text-2xl italic" style={{ fontFamily: "'Playfair Display', serif", color: '#5E548E' }}>
+              <p className="relative z-10 text-2xl italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: '#5E548E', lineHeight: 1.2, letterSpacing: '0.01em' }}>
                 "Code with purpose, design with soul."
               </p>
             </motion.div>

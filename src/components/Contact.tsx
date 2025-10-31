@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
+import { LightFlowOverlay } from './LightFlowOverlay';
 
 interface SocialLink {
   icon: React.ElementType;
@@ -65,6 +66,7 @@ export function Contact() {
       />
 
       <div className="relative z-10 container mx-auto px-6 max-w-4xl">
+        <LightFlowOverlay intensity={0.12} speedSec={20} />
         {/* Flowing divider line */}
         <motion.div
           className="relative w-full h-px mb-12"
@@ -97,7 +99,7 @@ export function Contact() {
           {/* Title with gradient reveal */}
           <motion.h2
             className="text-4xl relative"
-            style={{ fontFamily: "'Playfair Display', serif" }}
+            style={{ fontFamily: "'Cormorant Garamond', serif", lineHeight: 1.2, letterSpacing: '0.01em' }}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -197,7 +199,7 @@ export function Contact() {
           >
             <p 
               className="text-2xl text-gray-700 italic opacity-80"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              style={{ fontFamily: "'Satisfy', cursive", lineHeight: 1.2, letterSpacing: '0.01em' }}
             >
               — crafted with curiosity.
             </p>

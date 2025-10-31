@@ -4,6 +4,7 @@ import { Badge } from './ui/badge';
 import { ExternalLink } from 'lucide-react';
 import Masonry from 'react-responsive-masonry';
 import { useRef } from 'react';
+import { LightFlowOverlay } from './LightFlowOverlay';
 
 interface Project {
   id: number;
@@ -101,6 +102,7 @@ export function Projects() {
       />
 
       <div className="relative z-10 container mx-auto px-6 max-w-7xl">
+        <LightFlowOverlay intensity={0.1} speedSec={26} />
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -109,7 +111,7 @@ export function Projects() {
         >
           <motion.h2 
             className="text-center text-5xl mb-4 relative" 
-            style={{ fontFamily: "'Playfair Display', serif", color: '#5E548E' }}
+            style={{ fontFamily: "'Cormorant Garamond', serif", color: '#5E548E', lineHeight: 1.2, letterSpacing: '0.01em' }}
           >
             Featured Projects
             {/* Flowing underline */}
