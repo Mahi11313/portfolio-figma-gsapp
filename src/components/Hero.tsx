@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { useEffect } from 'react';
 import { gsap } from 'gsap';
 import { MotionPathPlugin, DrawSVGPlugin } from 'gsap/all';
-import BubbleMenu from './BubbleMenu';
+import BubbleMenu from './PillNav';
 
 gsap.registerPlugin(MotionPathPlugin, DrawSVGPlugin);
 

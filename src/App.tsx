@@ -2,10 +2,41 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Projects } from './components/Projects';
 import { Contact } from './components/Contact';
+import PillNav from './components/PillNav';
+import { useEffect } from 'react';
 
 export default function App() {
+  // Add smooth scrolling for anchor links
+  useEffect(() => {
+    const handleScroll = (e: Event) => {
+      e.preventDefault();
+      const targetId = (e.target as HTMLAnchorElement).getAttribute('href');
+      if (!targetId) return;
+      
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    };
+
+    // Add event listeners to all anchor links
+    const anchorLinks = document.querySelectorAll('a[href^="#"]');
+    anchorLinks.forEach(link => {
+      link.addEventListener('click', handleScroll);
+    });
+
+    return () => {
+      anchorLinks.forEach(link => {
+        link.removeEventListener('click', handleScroll);
+      });
+    };
+  }, []);
+
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen relative">
       {/* Import fonts */}
       <style>
         {`
@@ -14,11 +45,33 @@ export default function App() {
           /* Global body typography */
           html, body {
             font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Noto Sans', 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
-            letter-spacing: 0.01em; /* soft tracking */
-            line-height: 1.5; /* comfortable body */
+            letter-spacing: 0.01em;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            background: linear-gradient(135deg, #f5f7fa 0%, #f8f9fc 100%);
+            color: #333;
+          }
+
+          /* Style for section anchors */
+          section {
+            scroll-margin-top: 6rem;
           }
         `}
       </style>
+
+      <PillNav
+        items={[
+          { label: 'Home', href: '#home' },
+          { label: 'About', href: '#about' },
+          { label: 'Projects', href: '#projects' },
+          { label: 'Contact', href: '#contact' }
+        ]}
+        activeHref="#home"
+        baseColor="#000000"
+        pillColor="#ffffff"
+        hoveredPillTextColor="#ffffff"
+        pillTextColor="#000000"
+      />
 
       <Hero />
       <About />
