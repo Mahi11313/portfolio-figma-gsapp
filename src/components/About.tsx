@@ -17,7 +17,7 @@ export function About() {
   const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
 
   return (
-    <section ref={sectionRef} className="relative py-24 overflow-hidden" style={{
+    <section id="about" ref={sectionRef} className="relative py-24 overflow-hidden" style={{
       background: 'linear-gradient(to bottom, #F8EDEB 0%, #FFF9F4 50%, #E8D1FF 100%)'
     }}>
       {/* Paper texture overlay */}

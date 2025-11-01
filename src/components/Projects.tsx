@@ -60,7 +60,7 @@ export function Projects() {
   });
 
   return (
-    <section ref={sectionRef} className="relative py-24 overflow-hidden" style={{
+    <section id="projects" ref={sectionRef} className="relative py-24 overflow-hidden" style={{
       background: 'linear-gradient(to bottom, #E8D1FF 0%, #FFF9F4 50%, #F8EDEB 100%)'
     }}>
       {/* Flowing gradient orbs */}
