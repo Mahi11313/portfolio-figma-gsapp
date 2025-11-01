@@ -17,7 +17,7 @@ const socialLinks: SocialLink[] = [
 
 export function Contact() {
   return (
-    <footer className="relative py-16 overflow-hidden" style={{
+    <footer id="contact" className="relative py-16 overflow-hidden" style={{
       background: 'linear-gradient(to bottom, #F8EDEB, #FEC5BB)'
     }}>
       {/* Paper texture */}

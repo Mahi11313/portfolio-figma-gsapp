@@ -3,10 +3,17 @@ import { motion } from 'motion/react';
 import { useEffect } from 'react';
 import { gsap } from 'gsap';
 import { MotionPathPlugin, DrawSVGPlugin } from 'gsap/all';
+import BubbleMenu from './BubbleMenu';
 
 gsap.registerPlugin(MotionPathPlugin, DrawSVGPlugin);
 
 export function Hero() {
+  const menuItems = [
+    { label: "Home", href: "#home", ariaLabel: "Home", rotation: -8, hoverStyles: { bgColor: "#3b82f6", textColor: "#ffffff" } },
+    { label: "About", href: "#about", ariaLabel: "About", rotation: 8, hoverStyles: { bgColor: "#10b981", textColor: "#ffffff" } },
+    { label: "Projects", href: "#projects", ariaLabel: "Projects", rotation: -8, hoverStyles: { bgColor: "#f59e0b", textColor: "#ffffff" } },
+    { label: "Contact", href: "#contact", ariaLabel: "Contact", rotation: 8, hoverStyles: { bgColor: "#8b5cf6", textColor: "#ffffff" } }
+  ];
   // ✈️ GSAP MotionPath + DrawSVG animation
   useEffect(() => {
     const tl = gsap.timeline({ repeat: -1, defaults: { ease: "power2.inOut" } });
@@ -49,7 +56,23 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <>
+      <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none">
+        <div className="pointer-events-auto">
+          <BubbleMenu
+            logo={<span style={{ fontWeight: 700, letterSpacing: "1px" }}>ASG</span>}
+            items={menuItems}
+            menuAriaLabel="Toggle navigation"
+            menuBg="rgba(255,255,255,0.06)"
+            menuContentColor="#111111"
+            useFixedPosition={true}
+            animationEase="elastic.out(1, 0.7)"
+            animationDuration={0.7}
+            staggerDelay={0.12}
+          />
+        </div>
+      </div>
+      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Soft beige gradient background */}
       <div 
         className="absolute inset-0"
@@ -145,5 +168,6 @@ export function Hero() {
         </div>
       </div>
     </section>
+    </>
   );
 }
